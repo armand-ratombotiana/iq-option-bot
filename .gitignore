@@ -1,0 +1,15 @@
+# Runtime artifacts (deployed data, not source)
+REPORTING/
+Logging/
+.env
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# OS / editors
+Thumbs.db
+.DS_Store
+.idea/
+.vscode/

@@ -1,0 +1,13 @@
+# Build context exclusions
+.git
+.gitignore
+__pycache__
+*.pyc
+*.pyo
+REPORTING
+Logging
+.env
+*.md
+docker-compose*.yml
+.idea
+.vscode

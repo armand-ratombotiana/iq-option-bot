@@ -1,0 +1,35 @@
+services:
+  tradingbot:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: ai-trading-bot:latest
+    container_name: ai_trading_bot
+    # Match host user so bind-mounted REPORTING/Logging dirs are writable
+    user: "${BOT_UID:-1000}:${BOT_GID:-1000}"
+    environment:
+      - MODE=docker
+      - CONFIG_FILE=${CONFIG_FILE:-config-test.ini}
+      - REPORT_DIR=/app/REPORTING
+      - LOG_DIR=/app/Logging
+      - TZ=${TZ:-UTC}
+      # Optional overrides (set in .env) to avoid secrets baked into the image
+      - IQO_EMAIL=${IQO_EMAIL:-}
+      - IQO_PASSWORD=${IQO_PASSWORD:-}
+    volumes:
+      - ./REPORTING:/app/REPORTING
+      - ./Logging:/app/Logging
+    command: python ATTACK_THE_MARKET.py
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    # Health status: docker inspect --format '{{.State.Health.Status}}' ai_trading_bot
+    healthcheck:
+      test: ["CMD", "python", "/app/healthcheck.py"]
+      interval: 60s
+      timeout: 10s
+      start_period: 120s
+      retries: 3
